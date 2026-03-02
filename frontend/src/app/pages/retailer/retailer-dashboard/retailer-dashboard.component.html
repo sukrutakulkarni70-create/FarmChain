@@ -1,0 +1,197 @@
+<div class="min-h-screen bg-white">
+
+  <!-- ── PAGE HEADER ── -->
+  <div class="border-b border-[#d1fae5] bg-white">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+      <p
+        class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#16a34a] bg-[#f0fdf4] border border-[#d1fae5] rounded-full px-3 py-1 mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse"></span>
+        Retailer Portal
+      </p>
+      <h1 class="text-3xl font-extrabold text-[#111827] tracking-tight">Retailer <span
+          class="text-[#16a34a]">Dashboard</span></h1>
+      <p class="mt-1.5 text-[#6b7280] text-base">Store overview and supply chain analytics</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+
+    <!-- ── STATS GRID ── -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+
+      <!-- Inventory Value -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#16a34a]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#f0fdf4] flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-[#16a34a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Inventory Value</p>
+        <p class="text-3xl font-black text-[#16a34a] tracking-tight">₹{{ stats.inventoryValue | number }}</p>
+        <p class="text-xs text-[#6b7280] mt-1.5 font-medium flex items-center gap-1">
+          <svg class="w-3 h-3 text-[#22c55e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+          ↑ 5% from last week
+        </p>
+      </div>
+
+      <!-- Open Orders -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-100">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#0d9488]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#f0fdf4] flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-[#0d9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Open Orders</p>
+        <p class="text-3xl font-black text-[#111827] tracking-tight">{{ stats.openPOs }}</p>
+        <p class="text-xs text-[#6b7280] mt-1.5 font-medium">Awaiting delivery</p>
+      </div>
+
+      <!-- Incoming Shipments -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-200">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#f59e0b]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#fffbeb] flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-[#d97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M10 12a1 1 0 102 0 1 1 0 00-2 0z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Incoming Shipments</p>
+        <p class="text-3xl font-black text-[#111827] tracking-tight">{{ stats.incomingShipments }}</p>
+        <p class="text-xs text-[#6b7280] mt-1.5 font-medium">Arriving soon</p>
+      </div>
+
+      <!-- Low Stock Alert -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-300">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#e11d48]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#fff1f2] flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-[#e11d48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Low Stock Alert</p>
+        <p class="text-3xl font-black text-[#e11d48] tracking-tight">{{ stats.lowStock }}</p>
+        <p class="text-xs text-[#6b7280] mt-1.5 font-medium">Items need reorder</p>
+      </div>
+    </div>
+
+    <!-- ── CHARTS & ACTIONS ── -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Main Chart -->
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6
+                  transition-all duration-300 hover:shadow-[0_12px_40px_rgba(34,197,94,0.12)]">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-[#111827]">Sales Trends</h3>
+            <p class="text-sm text-[#6b7280] mt-0.5">Last 7 days performance</p>
+          </div>
+          <select
+            class="text-sm border border-[#d1fae5] rounded-xl focus:ring-[#22c55e] focus:border-[#16a34a] bg-[#f0fdf4] px-3 py-1.5 text-[#374151] font-medium outline-none">
+            <option>This Week</option>
+            <option>This Month</option>
+          </select>
+        </div>
+        <div class="h-64">
+          <canvas #barChart></canvas>
+        </div>
+      </div>
+
+      <!-- Quick Actions & Pie -->
+      <div class="space-y-6">
+        <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6">
+          <h3 class="font-bold text-[#111827] mb-4 text-base">Stock Distribution</h3>
+          <div class="h-48 flex justify-center">
+            <canvas #pieChart></canvas>
+          </div>
+        </div>
+
+        <!-- CTA Card — matches homepage green brand -->
+        <div class="bg-[#f0fdf4] border border-[#d1fae5] rounded-2xl p-6 relative overflow-hidden
+                    transition-all duration-300 hover:shadow-[0_8px_30px_rgba(34,197,94,0.20)] hover:-translate-y-1">
+          <div class="relative z-10">
+            <div class="inline-flex items-center justify-center w-10 h-10 bg-[#16a34a] rounded-xl mb-4">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <h3 class="font-extrabold text-lg text-[#111827] mb-2">Buy from Distributors</h3>
+            <p class="text-[#6b7280] text-sm mb-5 leading-relaxed">Browse wholesale market for certified crops and fresh
+              produce.</p>
+            <a routerLink="/retailer/market" class="inline-flex items-center gap-2 bg-[#16a34a] text-white font-bold py-2.5 px-5 rounded-xl
+                     hover:bg-[#15803d] transition-colors text-sm shadow-[0_4px_12px_rgba(22,163,74,0.30)]">
+              Go to Market
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+          <div class="absolute right-4 bottom-4 text-6xl opacity-[0.06] select-none">🛒</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RECENT ORDERS TABLE ── -->
+    <div
+      class="mt-8 bg-white rounded-2xl border border-[#d1fae5] overflow-hidden shadow-[0_4px_24px_rgba(34,197,94,0.08)]">
+      <div class="px-6 py-4 border-b border-[#d1fae5] flex justify-between items-center bg-[#f0fdf4]">
+        <h3 class="font-bold text-[#111827] text-sm">Recent Purchase Orders</h3>
+        <span class="text-xs text-[#16a34a] font-semibold">View All →</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full">
+          <thead class="bg-[#f0fdf4]">
+            <tr>
+              <th
+                class="px-6 py-3 text-left text-[10px] font-bold text-[#6b7280] uppercase tracking-wider border-b border-[#d1fae5]">
+                Order ID</th>
+              <th
+                class="px-6 py-3 text-left text-[10px] font-bold text-[#6b7280] uppercase tracking-wider border-b border-[#d1fae5]">
+                Supplier</th>
+              <th
+                class="px-6 py-3 text-left text-[10px] font-bold text-[#6b7280] uppercase tracking-wider border-b border-[#d1fae5]">
+                Total Items</th>
+              <th
+                class="px-6 py-3 text-left text-[10px] font-bold text-[#6b7280] uppercase tracking-wider border-b border-[#d1fae5]">
+                Amount</th>
+              <th
+                class="px-6 py-3 text-left text-[10px] font-bold text-[#6b7280] uppercase tracking-wider border-b border-[#d1fae5]">
+                Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#d1fae5]">
+            <tr *ngFor="let o of recentOrders" class="hover:bg-[#f0fdf4] transition-colors duration-150">
+              <td class="px-6 py-4 text-sm font-semibold text-[#111827]">{{ o.id }}</td>
+              <td class="px-6 py-4 text-sm text-[#374151]">{{ o.supplier }}</td>
+              <td class="px-6 py-4 text-sm text-[#374151]">{{ o.items }} items</td>
+              <td class="px-6 py-4 text-sm font-semibold text-[#111827]">₹{{ o.total }}</td>
+              <td class="px-6 py-4">
+                <span class="px-2.5 py-1 inline-flex text-xs leading-5 font-bold rounded-full"
+                  [ngClass]="statusClass(o.status)">
+                  {{ o.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

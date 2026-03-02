@@ -1,0 +1,143 @@
+<div class="min-h-screen bg-white pb-12">
+  <!-- ── PAGE HEADER ── -->
+  <div class="border-b border-[#d1fae5] bg-white">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+      <p
+        class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#16a34a] bg-[#f0fdf4] border border-[#d1fae5] rounded-full px-3 py-1 mb-3">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse"></span>
+        Distributor Portal
+      </p>
+      <h1 class="text-3xl font-extrabold text-[#111827] tracking-tight">Distributor <span
+          class="text-[#16a34a]">Overview</span></h1>
+      <p class="mt-1.5 text-[#6b7280] text-base">Real-time supply chain logistics and procurement</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 mt-8">
+
+    <!-- Stats Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <!-- Farmers Connected -->
+      <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)]">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#16a34a]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#f0fdf4] flex items-center justify-center text-xl mb-4">👨‍🌾</div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Farmers Connected</p>
+        <p class="text-3xl font-black text-[#16a34a] tracking-tight mt-1">{{ stats.connectedFarmers }}</p>
+        <p class="text-xs text-[#6b7280] mt-1.5 flex items-center gap-1 font-medium">
+          <span class="text-[#16a34a] font-bold">↑ 12%</span> vs last month
+        </p>
+      </div>
+
+      <!-- Active Batches -->
+      <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)]">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#0d9488]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#f0fdfa] flex items-center justify-center text-xl mb-4">📦</div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Active Batches</p>
+        <p class="text-3xl font-black text-[#111827] tracking-tight mt-1">{{ stats.activeBatches }}</p>
+        <p class="text-xs text-[#0d9488] mt-1.5 font-medium">In transit</p>
+      </div>
+
+      <!-- Pending Orders -->
+      <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)]">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#f59e0b]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#fffbeb] flex items-center justify-center text-xl mb-4">📋</div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Pending Orders</p>
+        <p class="text-3xl font-black text-[#111827] tracking-tight mt-1">{{ stats.pendingOrders }}</p>
+        <p class="text-xs text-[#d97706] mt-1.5 font-medium">Requires attention</p>
+      </div>
+
+      <!-- Inventory Value -->
+      <div class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)]">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#16a34a]"></div>
+        <div class="w-11 h-11 rounded-xl bg-[#f0fdf4] flex items-center justify-center text-xl mb-4">💰</div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1">Inventory Value</p>
+        <p class="text-3xl font-black text-[#16a34a] tracking-tight mt-1">₹{{ stats.revenue | number }}</p>
+        <p class="text-xs text-[#6b7280] mt-1.5 font-bold">Current Asset Value</p>
+      </div>
+    </div>
+
+    <!-- Charts & Actions -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Main Chart: Sales -->
+      <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="text-lg font-bold text-gray-900">Revenue Analytics</h3>
+          <select
+            class="text-sm border-gray-300 rounded-md shadow-sm focus:border-emerald-500 focus:ring focus:ring-emerald-500/20">
+            <option>Last 6 Months</option>
+            <option>Last Year</option>
+          </select>
+        </div>
+        <div class="h-64">
+          <canvas #salesChart></canvas>
+        </div>
+      </div>
+
+      <!-- Secondary Chart: Inventory -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+        <h3 class="text-lg font-bold text-gray-900 mb-6">Inventory Mix</h3>
+        <div class="h-48 flex items-center justify-center">
+          <canvas #inventoryChart></canvas>
+        </div>
+        <div class="mt-4 text-center">
+          <p class="text-sm text-gray-500">Total Stock Value</p>
+          <p class="text-xl font-bold text-gray-900">₹ {{ stats.revenue | number }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions Row -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Action 1: Procure -->
+      <a routerLink="../farmer-procurement"
+        class="group relative bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl p-6 text-white overflow-hidden hover:shadow-lg transition-all">
+        <div class="relative z-10">
+          <h3 class="text-xl font-bold mb-2">Procure Crops</h3>
+          <p class="text-emerald-100 text-sm mb-4">Browse marketplace and buy directly from farmers.</p>
+          <span
+            class="inline-flex items-center bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg text-sm font-semibold group-hover:bg-white group-hover:text-emerald-600 transition-colors">
+            Access Marketplace →
+          </span>
+        </div>
+        <div class="absolute -right-4 -bottom-4 text-9xl opacity-10 group-hover:scale-110 transition-transform">
+          🌾
+        </div>
+      </a>
+
+      <!-- Action 2: Manage Logistics -->
+      <a routerLink="../inventory"
+        class="group relative bg-white border border-gray-200 rounded-xl p-6 overflow-hidden hover:border-emerald-400 hover:shadow-md transition-all">
+        <div class="relative z-10">
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Logistics</h3>
+          <p class="text-gray-500 text-sm mb-4">Track active shipments and fleet management.</p>
+          <span class="text-emerald-600 font-semibold text-sm group-hover:underline">View Fleet Status →</span>
+        </div>
+        <div class="absolute right-4 top-4 text-gray-100 text-6xl">
+          🚚
+        </div>
+      </a>
+
+      <!-- Recent Activity Feed -->
+      <div class="bg-white border border-gray-200 rounded-xl p-6">
+        <h3 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-4">Recent Activity</h3>
+        <div class="space-y-4">
+          <div *ngFor="let activity of recentActivities" class="flex gap-3">
+            <div class="mt-1 flex-shrink-0 w-2 h-2 rounded-full"
+              [ngClass]="{'bg-emerald-500': activity.type === 'purchase', 'bg-blue-500': activity.type === 'logistics', 'bg-red-500': activity.type === 'alert'}">
+            </div>
+            <div>
+              <p class="text-sm text-gray-800">{{ activity.text }}</p>
+              <p class="text-xs text-gray-400">{{ activity.time }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

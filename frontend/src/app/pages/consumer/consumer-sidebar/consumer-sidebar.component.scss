@@ -1,0 +1,132 @@
+.consumer-sidebar {
+    width: 15.5rem;
+    height: 100vh;
+    background: #F3F8F5; // Soft minimal background
+    display: flex;
+    flex-direction: column;
+    color: #1F2937; // Dark text for light theme
+    border-right: 1px solid #E5EFEA;
+    position: relative;
+    z-index: 50;
+
+    .sidebar-brand-wrapper {
+        padding: 1.5rem 1rem;
+
+        .brand-card {
+            background: white;
+            border-radius: 14px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border: 1px solid rgba(229, 239, 234, 0.5);
+
+            .logo-box {
+                width: 2.25rem;
+                height: 2.25rem;
+                border-radius: 8px;
+                background: #E8F3ED;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+
+                svg {
+                    width: 1.25rem;
+                    height: 1.25rem;
+                    color: #10B981;
+                }
+            }
+
+            .brand-text {
+                .name {
+                    font-size: 0.875rem;
+                    font-weight: 700;
+                    color: #111827;
+                    line-height: 1.2;
+                }
+
+                .tagline {
+                    font-size: 0.65rem;
+                    color: #6B7280;
+                    font-weight: 500;
+                    margin-top: 1px;
+                }
+            }
+        }
+    }
+
+    .sidebar-content {
+        padding: 0.5rem 0.75rem;
+        flex: 1;
+        overflow-y: auto;
+
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+
+            .nav-link {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.5rem 0.875rem; // Reduced vertical padding
+                border-radius: 12px;
+                transition: all 0.2s ease;
+                color: #6B7280; // Default state
+                font-weight: 500;
+                font-size: 0.875rem;
+
+                svg {
+                    width: 1.1rem; // Reduced icon size
+                    height: 1.1rem;
+                    opacity: 0.7;
+                    transition: all 0.2s;
+                }
+
+                &:hover {
+                    background: #EEF7F2; // Hover state
+                    color: #10B981;
+
+                    svg {
+                        opacity: 1;
+                    }
+                }
+
+                &.active {
+                    background: #E8F3ED; // Active state
+                    color: #1F2937;
+                    font-weight: 600;
+
+                    svg {
+                        opacity: 1;
+                        color: #10B981;
+                    }
+                }
+            }
+        }
+    }
+
+    .sidebar-footer {
+        padding: 1rem 0.75rem;
+        border-top: 1px solid #E5EFEA;
+
+        .exit-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: 12px;
+            color: #9CA3AF;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+
+            &:hover {
+                background: #F9FAFB;
+                color: #B91C1C;
+            }
+        }
+    }
+}

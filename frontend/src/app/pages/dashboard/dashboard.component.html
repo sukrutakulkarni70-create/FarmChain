@@ -1,0 +1,158 @@
+<div class="farmer-dashboard">
+  <div class="dash-page">
+
+    <!-- ════════════════════════════════
+         PREMIUM HERO SECTION
+    ════════════════════════════════ -->
+    <section class="dash-hero">
+      <div class="dash-hero__glass">
+        <div class="dash-hero__inner">
+          <p class="dash-hero__eyebrow">
+            <span class="dash-hero__dot"></span>
+            FarmChainX Ecosystem
+          </p>
+          <h1 class="dash-hero__title">
+            Welcome back,
+            <span class="dash-hero__name">{{ user?.name || 'Farmer' }}</span>
+          </h1>
+          <p class="dash-hero__sub">
+            Today's farm overview &nbsp;·&nbsp;
+            {{ today | date: 'EEEE, MMMM d, y' }}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         SUMMARY CARDS
+    ════════════════════════════════ -->
+    <section class="dash-section">
+      <div class="dash-grid-3">
+
+        <!-- Total Products -->
+        <div class="dash-card dash-card--green">
+          <div class="dash-card__icon dash-card__icon--green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+            </svg>
+          </div>
+          <p class="dash-card__label">Total Products</p>
+          <h3 class="dash-card__value dash-card__value--green">{{ activeCrops }}</h3>
+          <p class="dash-card__hint">Registered on chain</p>
+        </div>
+
+        <!-- Verified Products -->
+        <div class="dash-card dash-card--teal">
+          <div class="dash-card__icon dash-card__icon--teal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <p class="dash-card__label">Verified Products</p>
+          <h3 class="dash-card__value dash-card__value--teal">{{ activeCrops }}</h3>
+          <p class="dash-card__hint">AI quality certified</p>
+        </div>
+
+        <!-- Harvests This Month -->
+        <div class="dash-card dash-card--amber">
+          <div class="dash-card__icon dash-card__icon--amber">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <p class="dash-card__label">Harvests This Month</p>
+          <h3 class="dash-card__value dash-card__value--amber">{{ harvestsThisMonth }}</h3>
+          <p class="dash-card__hint">Completed this month</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════
+         RECENT PRODUCTS
+    ════════════════════════════════ -->
+    <section class="dash-section">
+      <div class="dash-panel">
+
+        <div class="dash-panel__header">
+          <div>
+            <h2 class="dash-panel__title">Recent Products</h2>
+            <p class="dash-panel__sub">Your last {{ recentProducts.length || 0 }} uploads</p>
+          </div>
+          <a routerLink="/products/my" class="dash-btn-ghost">
+            View all
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="loadingProducts" class="dash-loading">
+          <div class="dash-spinner"></div>
+          <p class="dash-loading__text">Loading products...</p>
+        </div>
+
+        <!-- Product list -->
+        <div *ngIf="!loadingProducts && recentProducts.length > 0" class="rp-list">
+          <a *ngFor="let p of recentProducts; let i = index" [routerLink]="['/products/my']" class="rp-card"
+            [style.animation-delay]="(i * 80) + 'ms'">
+
+            <div class="rp-card__thumb">
+              <img *ngIf="p.imagePath" [src]="getImageUrl(p.imagePath)" [alt]="p.cropName" class="rp-card__img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="rp-card__fallback" [style.display]="p.imagePath ? 'none' : 'flex'">
+                🌱
+              </div>
+            </div>
+
+            <div class="rp-card__info">
+              <p class="rp-card__name">{{ p.cropName | titlecase }}</p>
+              <p class="rp-card__date">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                {{ p.harvestDate ? (p.harvestDate | date:'mediumDate') : 'No date' }}
+              </p>
+            </div>
+
+            <div class="rp-card__status" *ngIf="p.currentStatus">
+              <span class="rp-chip">{{ p.currentStatus | titlecase }}</span>
+            </div>
+
+            <div class="rp-badge-wrap">
+              <span class="rp-badge" *ngIf="p.qualityGrade">{{ p.qualityGrade }}</span>
+              <span class="rp-badge rp-badge--none" *ngIf="!p.qualityGrade">—</span>
+            </div>
+
+            <svg class="rp-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Empty state -->
+        <div *ngIf="!loadingProducts && recentProducts.length === 0" class="dash-empty">
+          <div class="dash-empty__icon">🌾</div>
+          <h3 class="dash-empty__title">No products yet</h3>
+          <p class="dash-empty__hint">Start adding your farm produce to the blockchain.</p>
+          <a routerLink="/products/upload" class="dash-btn-primary">Register First Product</a>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</div>

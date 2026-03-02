@@ -1,0 +1,124 @@
+<div class="min-h-screen bg-[#f6faf7] p-4 lg:p-6 animate-fade-in-up">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- ── Header Card ────────────────────────────────────────── -->
+    <div
+      class="bg-white shadow-sm border border-emerald-50 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+      style="border-radius: 16px; padding: 20px;">
+      <div class="flex items-center gap-3">
+        <!-- Bell icon -->
+        <div class="bg-emerald-50 rounded-xl flex items-center justify-center text-base shadow-sm"
+          style="width: 36px; height: 36px;">🔔</div>
+        <div>
+          <h1
+            style="font-size: 28px; font-weight: 900; color: #111827; letter-spacing: -0.02em; line-height: 1.2; margin: 0;">
+            System Alerts
+          </h1>
+          <p class="text-emerald-600 font-semibold flex items-center gap-1.5 mt-0.5"
+            style="font-size: 14px; margin: 0;">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            {{ unreadCount }} Unread Updates
+          </p>
+        </div>
+      </div>
+
+      <!-- Clear All button -->
+      <button (click)="clearAll()"
+        class="bg-red-50 text-red-600 font-semibold hover:bg-red-100 transition-all border border-red-100 flex items-center gap-1.5 group"
+        style="padding: 7px 14px; font-size: 13px; border-radius: 10px;">
+        <svg class="group-hover:rotate-12 transition-transform" style="width: 14px; height: 14px;" fill="none"
+          stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+        Clear All
+      </button>
+    </div>
+
+    <!-- ── Notifications List ─────────────────────────────────── -->
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+
+      <div *ngFor="let n of notifications()"
+        class="bg-white shadow-sm border border-gray-100 overflow-hidden hover:border-emerald-200 transition-all duration-300 relative group"
+        style="border-radius: 14px;" [ngClass]="{ 'opacity-55': n.isRead }">
+
+        <!-- Left accent border (unread only) -->
+        <div *ngIf="!n.isRead" class="absolute left-0 top-0 bottom-0 bg-emerald-500" style="width: 4px;"></div>
+
+        <!-- Card body -->
+        <div class="flex flex-col md:flex-row md:items-center gap-4" [style.paddingLeft]="!n.isRead ? '22px' : '18px'"
+          style="padding-top: 18px; padding-bottom: 18px; padding-right: 18px;">
+
+          <!-- Emoji icon -->
+          <div class="flex-shrink-0">
+            <div class="rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+              style="width: 40px; height: 40px; font-size: 18px;" [ngClass]="n.isRead ? 'bg-gray-50' : 'bg-emerald-50'">
+              {{ n.title.includes('Welcome') ? '🌱' : '🛒' }}
+            </div>
+          </div>
+
+          <!-- Text content -->
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center gap-2 mb-0.5">
+              <h2 class="font-bold text-gray-900 truncate" style="font-size: 18px; line-height: 1.3; margin: 0;">{{
+                n.title }}</h2>
+              <span *ngIf="!n.isRead"
+                class="w-1.5 h-1.5 bg-emerald-500 rounded-full ring-2 ring-emerald-50 flex-shrink-0"></span>
+            </div>
+            <p class="text-gray-500 leading-relaxed" style="font-size: 14px; margin: 0;">
+              {{ n.message }}
+            </p>
+            <!-- Timestamp -->
+            <div class="flex items-center gap-1 mt-2 text-gray-400 font-semibold uppercase tracking-wide"
+              style="font-size: 12px;">
+              <svg style="width: 12px; height: 12px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              {{ n.createdAt | date: 'MMM d, h:mm a' }}
+            </div>
+          </div>
+
+          <!-- Action -->
+          <div class="flex-shrink-0 self-end md:self-center">
+            <!-- Mark Read button -->
+            <button *ngIf="!n.isRead" (click)="markRead(n.id)"
+              class="bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-all shadow-sm hover:shadow-md active:scale-95"
+              style="padding: 6px 14px; font-size: 13px; border-radius: 20px;">
+              Mark Read
+            </button>
+            <!-- Seen badge -->
+            <div *ngIf="n.isRead" class="flex items-center gap-1 text-gray-400 font-semibold bg-gray-50"
+              style="font-size: 12px; padding: 5px 10px; border-radius: 8px;">
+              <svg style="width: 13px; height: 13px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+              </svg>
+              Seen
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Empty State ──────────────────────────────────────── -->
+      <div *ngIf="notifications().length === 0" class="empty-state-wrapper">
+        <div
+          class="empty-state-card bg-white text-center border-2 border-dashed border-gray-100 shadow-sm animate-fade-in-up"
+          style="border-radius: 20px; padding: 48px 32px;">
+          <div class="bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner"
+            style="width: 60px; height: 60px; font-size: 28px;">🔕</div>
+          <h3 class="font-black text-gray-900 mb-2" style="font-size: 20px; margin: 0 0 8px;">Inbox is Empty</h3>
+          <p class="text-gray-500 max-w-xs mx-auto leading-relaxed" style="font-size: 14px; margin: 0 auto;">
+            You're all caught up! We'll notify you here when there's an update on your farm-fresh journey.
+          </p>
+          <button routerLink="/consumer/dashboard"
+            class="bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-all shadow-md"
+            style="margin-top: 24px; padding: 9px 24px; font-size: 14px; border-radius: 12px; display: inline-block;">
+            Go Home
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

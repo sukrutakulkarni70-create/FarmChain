@@ -1,0 +1,11 @@
+.empty-state-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    text-align: center;
+}
+
+.empty-state-content {
+    max-width: 480px;
+}

@@ -1,0 +1,345 @@
+<nav class="sticky top-0 left-0 w-full z-50 border-b border-gray-100 transition-all duration-300" [ngClass]="{
+    'bg-white shadow-sm': isScrolled,
+    'bg-white': !isScrolled
+  }">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-18 py-4">
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center gap-2 group">
+        <div
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#16A34A] to-[#22C55E] flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-300">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-6-9h12M5 12a7 7 0 0114 0" />
+          </svg>
+        </div>
+        <span class="text-2xl font-bold text-[#111827] tracking-tight">FarmChain<span
+            class="text-[#16A34A]">X</span></span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-6">
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" class="btn btn-outline px-6 py-2.5 text-sm">
+            Login
+          </a>
+          <a routerLink="/register" class="btn btn-primary px-6 py-2.5 text-sm">
+            Register
+          </a>
+        </ng-container>
+
+        <ng-container *ngIf="isLoggedIn">
+          <!-- FARMER / GENERAL LINKS -->
+          <ng-container *ngIf="isFarmer || isGeneralUser">
+            <a (click)="goToDashboard()"
+              class="flex items-center gap-2 px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors cursor-pointer">
+              Dashboard
+            </a>
+            <a routerLink="/scanner"
+              class="flex items-center gap-2 px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors">
+              Scan
+            </a>
+            <a *ngIf="isFarmer" routerLink="/upload"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors">Upload</a>
+            <a *ngIf="isFarmer" routerLink="/products/my"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors">My Products</a>
+          </ng-container>
+
+          <!-- CONSUMER LINKS -->
+          <ng-container *ngIf="isConsumer">
+            <a routerLink="/consumer/dashboard"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Dashboard</a>
+            <a routerLink="/consumer/marketplace"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Marketplace</a>
+            <a routerLink="/consumer/retailers-inventory"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Inventory</a>
+            <a routerLink="/consumer/history"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">History</a>
+            <a routerLink="/consumer/notifications"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Alerts</a>
+          </ng-container>
+
+          <!-- DISTRIBUTOR LINKS -->
+          <ng-container *ngIf="isDistributor">
+            <a routerLink="/distributor/dashboard"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Dashboard</a>
+            <a routerLink="/distributor/farmer-procurement"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Farmer Procurement</a>
+            <a routerLink="/distributor/inventory"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Inventory</a>
+            <a routerLink="/distributor/dispatch"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Dispatch</a>
+          </ng-container>
+
+          <!-- RETAILER LINKS -->
+          <ng-container *ngIf="isRetailer">
+            <a routerLink="/retailer/dashboard"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Dashboard</a>
+            <a routerLink="/retailer/inventory"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Inventory</a>
+            <a routerLink="/retailer/orders"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Orders</a>
+            <a routerLink="/retailer/shipments"
+              class="px-3 py-2 text-[#6B7280] hover:text-[#16A34A] font-medium transition-colors"
+              routerLinkActive="text-[#16A34A]">Shipments</a>
+          </ng-container>
+
+          <a *ngIf="isAdmin" routerLink="/admin"
+            class="px-4 py-2 bg-[#16A34A] text-white rounded-xl font-medium hover:bg-[#15803D] transition-colors shadow-md">
+            Admin
+          </a>
+
+          <!-- User Menu -->
+          <div class="relative ml-2">
+            <button (click)="toggleUserMenu()"
+              class="flex items-center gap-3 p-1.5 rounded-full hover:bg-[#F3F4F6] transition-colors">
+              <div
+                class="w-9 h-9 rounded-full bg-gradient-to-br from-[#16A34A] to-[#22C55E] text-white flex items-center justify-center font-semibold text-sm shadow-sm">
+                {{ userName?.charAt(0)?.toUpperCase() }}
+              </div>
+              <svg class="w-4 h-4 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Dropdown -->
+            <div *ngIf="userMenuOpen"
+              class="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-[#E5E7EB] overflow-hidden z-50 animate-fade-in-up">
+              <div class="px-4 py-4 bg-[#F9FAFB] border-b border-[#E5E7EB]">
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-11 h-11 rounded-full bg-gradient-to-br from-[#16A34A] to-[#22C55E] text-white flex items-center justify-center font-bold">
+                    {{ (userName?.charAt(0) || 'U').toUpperCase() }}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="font-semibold text-[#111827] truncate">{{ userName }}</p>
+                    <p class="text-xs text-[#16A34A] font-medium">{{ userRole }}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="py-2">
+                <a routerLink="/profile" (click)="toggleUserMenu()"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-[#374151] hover:bg-[#F9FAFB] transition-colors">
+                  <svg class="w-4 h-4 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  View Profile
+                </a>
+                <a routerLink="/settings" (click)="toggleUserMenu()"
+                  class="flex items-center gap-3 px-4 py-2.5 text-sm text-[#374151] hover:bg-[#F9FAFB] transition-colors">
+                  <svg class="w-4 h-4 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  Settings
+                </a>
+              </div>
+
+              <div class="px-4 py-3 border-t border-[#E5E7EB]">
+                <button (click)="logout(); toggleUserMenu()"
+                  class="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-red-50 text-red-600 rounded-xl font-medium hover:bg-red-100 transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button (click)="toggleMobileMenu()" class="md:hidden p-2 rounded-xl hover:bg-[#F3F4F6] transition-colors">
+        <svg *ngIf="!mobileMenuOpen" class="w-6 h-6 text-[#374151]" fill="none" stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg *ngIf="mobileMenuOpen" class="w-6 h-6 text-[#374151]" fill="none" stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div *ngIf="mobileMenuOpen" class="md:hidden fixed inset-0 top-[72px] z-40 bg-white animate-fade-in-up">
+    <div class="px-4 py-6 space-y-4 h-full overflow-y-auto">
+      <!-- User Info (if logged in) -->
+      <div *ngIf="isLoggedIn" class="flex items-center gap-4 p-4 bg-[#F9FAFB] rounded-2xl">
+        <div
+          class="w-12 h-12 rounded-full bg-gradient-to-br from-[#16A34A] to-[#22C55E] text-white flex items-center justify-center font-bold text-lg">
+          {{ (userName?.charAt(0) || 'U').toUpperCase() }}
+        </div>
+        <div>
+          <p class="font-semibold text-[#111827]">{{ userName }}</p>
+          <p class="text-sm text-[#16A34A]">{{ userRole }}</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="space-y-2">
+        <!-- Dashboard (Dynamic per role) -->
+        <a (click)="goToDashboard(); closeMobileMenu()"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors cursor-pointer">
+          <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Dashboard
+        </a>
+
+        <!-- FARMER / GENERAL -->
+        <ng-container *ngIf="isFarmer || isGeneralUser">
+          <a routerLink="/scanner" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 7v4a1 1 0 001 1h4M21 7v4a1 1 0 01-1 1h-4M3 17v-4a1 1 0 011-1h4M21 17v-4a1 1 0 00-1-1h-4" />
+            </svg>
+            Scan QR
+          </a>
+          <a *ngIf="isFarmer" routerLink="/upload" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Upload Product
+          </a>
+          <a *ngIf="isFarmer" routerLink="/products/my" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            My Products
+          </a>
+        </ng-container>
+
+        <!-- CONSUMER -->
+        <ng-container *ngIf="isConsumer">
+          <a routerLink="/consumer/marketplace" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            Marketplace
+          </a>
+          <a routerLink="/consumer/retailers-inventory" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            Inventory
+          </a>
+          <a routerLink="/consumer/history" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            History
+          </a>
+        </ng-container>
+
+        <!-- DISTRIBUTOR -->
+        <ng-container *ngIf="isDistributor">
+          <a routerLink="/distributor/farmer-procurement" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            Procurement
+          </a>
+          <a routerLink="/distributor/inventory" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            Inventory
+          </a>
+          <a routerLink="/distributor/dispatch" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Dispatch
+          </a>
+        </ng-container>
+
+        <!-- RETAILER -->
+        <ng-container *ngIf="isRetailer">
+          <a routerLink="/retailer/inventory" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            Inventory
+          </a>
+          <a routerLink="/retailer/orders" (click)="closeMobileMenu()"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+            <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            Orders
+          </a>
+        </ng-container>
+
+        <a *ngIf="isAdmin" routerLink="/admin" (click)="closeMobileMenu()"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#374151] hover:bg-[#F3F4F6] transition-colors">
+          <svg class="w-5 h-5 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+          </svg>
+          Admin Panel
+        </a>
+      </nav>
+
+      <!-- Auth Buttons -->
+      <div class="pt-4 border-t border-[#E5E7EB] space-y-3">
+        <ng-container *ngIf="!isLoggedIn">
+          <a routerLink="/login" (click)="closeMobileMenu()"
+            class="block w-full text-center px-4 py-3 border-2 border-[#16A34A] text-[#16A34A] rounded-xl font-semibold hover:bg-[#16A34A] hover:text-white transition-colors">
+            Login
+          </a>
+          <a routerLink="/register" (click)="closeMobileMenu()"
+            class="block w-full text-center px-4 py-3 bg-[#16A34A] text-white rounded-xl font-semibold hover:bg-[#15803D] transition-colors shadow-md">
+            Register
+          </a>
+        </ng-container>
+
+        <button *ngIf="isLoggedIn" (click)="logout(); closeMobileMenu()"
+          class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-red-50 text-red-600 rounded-xl font-semibold hover:bg-red-100 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,75 @@
+<div class="min-h-screen relative flex items-center justify-center px-4 py-12">
+  <!-- Farm Background Image -->
+  <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+       style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2532&q=80');
+              filter: brightness(1.05) contrast(1.02);">
+  </div>
+  <!-- White Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-white/[0.92] to-white/[0.90]"></div>
+
+  <div class="relative z-10 w-full max-w-md">
+    <!-- Logo -->
+    <div class="text-center mb-8">
+      <a routerLink="/" class="inline-flex items-center gap-2 mb-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#16A34A] to-[#22C55E] flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-6-9h12M5 12a7 7 0 0114 0"/>
+          </svg>
+        </div>
+        <span class="text-3xl font-bold text-[#111827]">FarmChain<span class="text-[#16A34A]">X</span></span>
+      </a>
+      <p class="text-[#6B7280]">Sign in to your account</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="bg-white/85 backdrop-blur-[12px] rounded-[20px] shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-8">
+      <form (ngSubmit)="login()" #f="ngForm" autocomplete="off" class="space-y-5">
+        <div>
+          <label class="block text-sm font-semibold text-[#374151] mb-2">Email Address</label>
+          <div class="input-wrapper">
+            <svg class="input-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            <input
+              class="input with-icon"
+              name="email" type="email" placeholder="you@example.com" [(ngModel)]="email" required />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-[#374151] mb-2">Password</label>
+          <div class="input-wrapper">
+            <svg class="input-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <input
+              class="input with-icon"
+              name="password" type="password" placeholder="Enter your password" [(ngModel)]="password" required />
+          </div>
+        </div>
+
+        <button type="submit" [disabled]="f.invalid"
+          class="w-full btn btn-primary py-3.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none">
+          Sign In
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <p class="text-sm text-[#6B7280] mb-4">
+          Don't have an account?
+        </p>
+        <a routerLink="/register" class="text-[#16A34A] font-semibold hover:text-[#15803D] transition-colors">
+          Create an account
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="text-center text-sm text-[#9CA3AF] mt-8 flex items-center justify-center gap-2">
+      <svg class="w-4 h-4 text-[#16A34A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+      </svg>
+      Secured by Blockchain Technology
+    </p>
+  </div>
+</div>

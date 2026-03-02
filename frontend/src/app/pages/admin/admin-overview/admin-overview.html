@@ -1,0 +1,157 @@
+<div class="min-h-screen bg-white">
+
+  <!-- ── PAGE HEADER ── -->
+  <div class="border-b border-[#d1fae5] bg-white">
+    <div
+      class="max-w-7xl mx-auto px-6 sm:px-8 py-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <p
+          class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[#16a34a] bg-[#f0fdf4] border border-[#d1fae5] rounded-full px-3 py-1 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse"></span>
+          System Analytics
+        </p>
+        <h1 class="text-3xl font-extrabold text-[#111827] tracking-tight">Platform <span
+            class="text-[#16a34a]">Overview</span></h1>
+        <p class="mt-1.5 text-[#6b7280] text-base">Complete platform analytics and statistics</p>
+      </div>
+      <span *ngIf="lastUpdated"
+        class="self-start sm:self-auto text-xs text-[#6b7280] bg-[#f0fdf4] border border-[#d1fae5] px-4 py-2 rounded-full font-semibold">
+        Updated: {{ lastUpdated | date : 'shortTime' }}
+      </span>
+    </div>
+  </div>
+
+  <!-- ── STATS GRID ── -->
+  <div class="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Total Users -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#16a34a]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#f0fdf4] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#16a34a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">Total Users</p>
+        <p class="text-4xl font-black text-[#111827] tracking-tight">{{ data?.totalUsers || 0 }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">Active accounts</p>
+      </div>
+
+      <!-- Total Products -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-100">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#22c55e]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#f0fdf4] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#22c55e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">Total Products</p>
+        <p class="text-4xl font-black text-[#111827] tracking-tight">{{ data?.totalProducts || 0 }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">In supply chain</p>
+      </div>
+
+      <!-- Supply Logs -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-200">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#0d9488]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#f0fdfa] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#0d9488]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">Supply Logs</p>
+        <p class="text-4xl font-black text-[#111827] tracking-tight">{{ data?.totalLogs || 0 }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">Database entries</p>
+      </div>
+
+      <!-- Feedbacks -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-300">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#f59e0b]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#fffbeb] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#d97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">Feedbacks</p>
+        <p class="text-4xl font-black text-[#111827] tracking-tight">{{ data?.totalFeedbacks || 0 }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">Consumer reviews</p>
+      </div>
+
+      <!-- Sales Volume -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-100">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#16a34a]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#f0fdf4] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#16a34a]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">Sales Volume</p>
+        <p class="text-3xl font-black text-[#111827] tracking-tight">{{ formatCurrency(data?.salesVolume) }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">Revenue this month</p>
+      </div>
+
+      <!-- Pending Orders -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-200">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#e11d48]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#fff1f2] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#e11d48]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">Pending Orders</p>
+        <p class="text-4xl font-black text-[#e11d48] tracking-tight">{{ data?.pendingOrders || 0 }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">Awaiting processing</p>
+      </div>
+
+      <!-- New Users Today -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-300">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#22c55e]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#f0fdf4] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#22c55e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">New Users Today</p>
+        <p class="text-4xl font-black text-[#111827] tracking-tight">{{ data?.newUsersToday || 0 }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">24-hour acquisition</p>
+      </div>
+
+      <!-- Average Rating -->
+      <div
+        class="bg-white rounded-2xl border border-[#d1fae5] shadow-[0_4px_24px_rgba(34,197,94,0.08)] p-6 relative overflow-hidden
+                  transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_40px_rgba(34,197,94,0.16)] animate-fade-in-up delay-400">
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-[#f59e0b]"></div>
+        <div class="w-12 h-12 rounded-xl bg-[#fffbeb] flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-[#d97706]" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+          </svg>
+        </div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#6b7280] mb-1.5">Average Rating</p>
+        <p class="text-4xl font-black text-[#111827] tracking-tight">{{ formatRating(data?.averageRating) }}</p>
+        <p class="text-xs text-[#6b7280] mt-2 font-medium">Overall product score</p>
+      </div>
+
+    </div>
+  </div>
+</div>

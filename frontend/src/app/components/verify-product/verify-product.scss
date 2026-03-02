@@ -1,0 +1,109 @@
+/* ==========================================================
+   Verify Product Page — Minimal Professional Styles
+   Page background, typography rhythm, and subtle animations.
+   No dark gradients. No heavy blur. No heavy glows.
+   ========================================================== */
+
+/* Page background is #f9fafb — set globally via Tailwind on root div */
+
+/* ── Hero image rounded corners ── */
+.hero-banner img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── Smooth card entrance ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply subtle entrance to main content sections */
+.max-w-4xl > * {
+  animation: fadeUp 0.3s ease both;
+}
+
+/* Stagger cards slightly */
+.max-w-4xl > *:nth-child(2) { animation-delay: 0.05s; }
+.max-w-4xl > *:nth-child(3) { animation-delay: 0.10s; }
+.max-w-4xl > *:nth-child(4) { animation-delay: 0.15s; }
+.max-w-4xl > *:nth-child(5) { animation-delay: 0.20s; }
+.max-w-4xl > *:nth-child(6) { animation-delay: 0.25s; }
+
+/* ── Timeline connector ── */
+.timeline-line {
+  width: 1px;
+  background: #e5e7eb;
+}
+
+/* ── Focus ring for inputs ── */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* ── Verified badge ── */
+.verified-badge {
+  background: rgba(255, 255, 255, 0.92);
+  color: #059669;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ── UUID text — allow full selection ── */
+.uuid-text {
+  user-select: all;
+  cursor: text;
+  word-break: break-all;
+  font-family: 'SFMono-Regular', Consolas, monospace;
+  font-size: 0.72rem;
+  color: #6b7280;
+  line-height: 1.5;
+}
+
+/* ── Supply chain step circle ── */
+.step-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #a7f3d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #059669;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+}
+
+/* ── Loading spinner ── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Action button hover — consistent lift ── */
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}

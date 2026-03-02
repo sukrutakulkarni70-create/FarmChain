@@ -1,0 +1,155 @@
+<div class="dashboard-container animate-fade-in-up">
+  <!-- Cart Sidebar -->
+  <app-cart-sidebar *ngIf="isCartOpen()" (close)="isCartOpen.set(false)"></app-cart-sidebar>
+
+  <!-- Minimal Hero Section -->
+  <div class="dashboard-hero">
+    <div class="flex flex-col md:flex-row justify-between items-end gap-4 w-full">
+      <div class="text-left">
+        <h1 class="hero-title">Hello, {{ userProfile.name }} 👋</h1>
+        <p class="hero-subtitle">
+          Track your impact and verify authenticity in real-time.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button (click)="isCartOpen.set(true)"
+          class="relative p-2.5 bg-white rounded-xl transition-all border border-[#E5EFEA] group shadow-sm hover:shadow-md hover:border-[#D1E5DA]">
+          <svg class="w-6 h-6 text-[#1F2937]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span *ngIf="cartService.cartCount() > 0"
+            class="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#10B981] text-[10px] font-bold text-white shadow-lg ring-1 ring-white">
+            {{ cartService.cartCount() }}
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Action Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <!-- Scan Card -->
+    <div class="action-card group cursor-pointer" routerLink="/consumer/verify">
+      <div class="flex items-center gap-4">
+        <div
+          class="w-12 h-12 bg-[#F9FBF9] rounded-xl flex items-center justify-center text-[#10B981] group-hover:bg-[#10B981] group-hover:text-white transition-all duration-300 border border-[#E5EFEA]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 17h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-gray-900 text-sm">Scan Product</h3>
+          <p class="text-[11px] text-gray-400 font-medium">Verify authenticity now</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Eco Points Card -->
+    <div class="action-card border-t-2 border-[#10B981]">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-[#F9FBF9] rounded-xl flex items-center justify-center text-xl border border-[#E5EFEA]">
+          🌱
+        </div>
+        <div>
+          <h3 class="font-bold text-gray-900 text-sm">{{ userProfile.ecoPoints }} Eco Points</h3>
+          <p class="text-[11px] text-gray-400 font-medium">Your sustainable footprint</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Verifications Card -->
+    <div class="action-card group cursor-pointer" routerLink="/consumer/history">
+      <div class="flex items-center gap-4">
+        <div
+          class="w-12 h-12 bg-[#F9FBF9] rounded-xl flex items-center justify-center text-[#10B981] group-hover:bg-[#10B981] group-hover:text-white transition-all duration-300 border border-[#E5EFEA]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-bold text-gray-900 text-sm">{{ stats.verifiedProducts }} Verified</h3>
+          <p class="text-[11px] text-gray-400 font-medium">View recent history</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marketplace Section -->
+  <div>
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <h2 class="text-lg font-bold text-gray-900">
+          Fresh from Farmers 🌾
+        </h2>
+        <p class="text-[11px] text-gray-400 font-medium mt-0.5 uppercase tracking-wide">Directly sourced harvest</p>
+      </div>
+      <a routerLink="/consumer/marketplace" class="btn-text group">
+        <span>Marketplace</span>
+        <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor"
+          viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div *ngFor="let product of products()" class="product-card-premium">
+        <div class="product-image-wrapper">
+          <img [src]="product.imagePath || 'assets/placeholder.jpg'" [alt]="product.cropName" class="product-image">
+          <div class="product-badge">
+            Grade {{ product.qualityGrade || 'N/A' }}
+          </div>
+        </div>
+        <div class="product-content">
+          <p class="farmer-name">{{ product.farmer?.name || 'Local Farmer' }}</p>
+          <h3 class="product-title truncate">{{ product.cropName }}</h3>
+
+          <div class="flex items-center justify-between mt-auto">
+            <span class="product-price">₹{{ product.expectedPrice || product.price || 120 }}/kg</span>
+            <button (click)="addToCart(product)" class="btn-add-cart">
+              Add +
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="products().length === 0" class="empty-state">
+      <div class="text-3xl mb-3">🌾</div>
+      <h3 class="font-bold text-gray-800 text-sm">No products available</h3>
+      <p class="text-xs mt-1">Check back soon for fresh harvest updates.</p>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-4">
+    <div class="simple-stat flex flex-col items-center text-center">
+      <p class="text-[10px] font-bold text-[#10B981] uppercase tracking-widest">Verified Items</p>
+      <p class="text-2xl font-black text-gray-900 mt-1">{{ stats.verifiedProducts }}</p>
+      <p class="text-[10px] text-gray-400 mt-2 font-medium">100% Authentic</p>
+    </div>
+
+    <div class="simple-stat flex flex-col items-center text-center">
+      <p class="text-[10px] font-bold text-blue-500 uppercase tracking-widest">Carbon Impact</p>
+      <p class="text-2xl font-black text-gray-900 mt-1">{{ stats.carbonOffset }}</p>
+      <p class="text-[10px] text-gray-400 mt-2 font-medium">Emission saved</p>
+    </div>
+
+    <div class="simple-stat flex flex-col items-center text-center">
+      <p class="text-[10px] font-bold text-amber-500 uppercase tracking-widest">Local Support</p>
+      <p class="text-2xl font-black text-gray-900 mt-1">{{ stats.localSupport }}</p>
+      <p class="text-[10px] text-gray-400 mt-2 font-medium">Direct sourced</p>
+    </div>
+
+    <div class="simple-stat flex flex-col items-center text-center">
+      <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest">Total Scans</p>
+      <p class="text-2xl font-black text-gray-900 mt-1">{{ stats.totalScans }}</p>
+      <p class="text-[10px] text-gray-400 mt-2 font-medium">Full transparency</p>
+    </div>
+  </div>
+</div>
